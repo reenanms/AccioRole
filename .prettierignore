@@ -1,0 +1,7 @@
+# Prettier also skips everything in .gitignore.
+
+# Third-party agent skills, verified by the hash in skills-lock.json
+.agents/
+skills-lock.json
+
+package-lock.json

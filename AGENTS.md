@@ -20,15 +20,19 @@ Next.js 16 may differ from what you remember. Check the docs for the installed v
 
 ## Commands
 
-| Task             | Command            |
-| ---------------- | ------------------ |
-| Install          | `npm install`      |
+| Task             | Command                               |
+| ---------------- | ------------------------------------- |
+| Install          | `npm install`                         |
 | Dev server       | `npm run dev` (http://localhost:3000) |
-| Type check       | `npx tsc --noEmit` |
-| Production build | `npm run build`    |
-| Serve the build  | `npm start`        |
+| Lint             | `npm run lint`                        |
+| Lint and fix     | `npm run lint:fix`                    |
+| Format           | `npm run format`                      |
+| Check formatting | `npm run format:check`                |
+| Type check       | `npx tsc --noEmit`                    |
+| Production build | `npm run build`                       |
+| Serve the build  | `npm start`                           |
 
-There is no linter or test suite yet. Before finishing a code change, run `npm run build`, which also type checks.
+ESLint uses `eslint-config-next` (Core Web Vitals and TypeScript rules) in `eslint.config.mjs`. Keep `eslint-config-next` on the same version as `next`. Prettier formats the code with its default options; `eslint-config-prettier` turns off ESLint rules that conflict with it. `.prettierignore` skips the third-party skills in `.agents/`. There is no test suite yet. Before finishing a code change, run `npm run format`, `npm run lint`, and `npm run build`, which also type checks.
 
 ## Layout
 

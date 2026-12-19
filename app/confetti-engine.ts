@@ -20,7 +20,7 @@ type Particle = {
 };
 
 let canvas: HTMLCanvasElement | null = null;
-let particles: Particle[] = [];
+const particles: Particle[] = [];
 let frame = 0;
 
 function setupCanvas(): CanvasRenderingContext2D | null {
