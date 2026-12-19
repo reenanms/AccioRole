@@ -1,0 +1,56 @@
+# AGENTS.md
+
+Guidance for AI agents working in this repository. See [README.md](README.md) for the full product description and roadmap.
+
+## What this project is
+
+AccioRole keeps a person's career history in one master profile and generates a tailored, ATS-friendly resume (PDF) for each job they apply to.
+
+**Current state:** only a static "under construction" page exists. The features in the README are planned, not implemented. Do not assume that a database, API, authentication, or AI integration exists; check the code first.
+
+## Stack
+
+- Next.js 16 (App Router, Turbopack), React 19, TypeScript in `strict` mode
+- npm (`package-lock.json`); do not use yarn or pnpm
+- Node.js 20.9 or later
+
+Database, backend, AI provider, PDF library, styling, and hosting are **undecided** (`TBD` in the README). Ask the user before choosing one, and update the README's Tech Stack table once it is decided.
+
+Next.js 16 may differ from what you remember. Check the docs for the installed version in `node_modules/next/dist/docs/` before using its APIs.
+
+## Commands
+
+| Task             | Command            |
+| ---------------- | ------------------ |
+| Install          | `npm install`      |
+| Dev server       | `npm run dev` (http://localhost:3000) |
+| Type check       | `npx tsc --noEmit` |
+| Production build | `npm run build`    |
+| Serve the build  | `npm start`        |
+
+There is no linter or test suite yet. Before finishing a code change, run `npm run build`, which also type checks.
+
+## Layout
+
+- `app/layout.tsx`: root layout and site metadata
+- `app/page.tsx`: home page (`/`)
+
+No import alias (such as `@/`) is configured; use relative imports.
+
+Do not edit or commit generated files: `.next/`, `next-env.d.ts`, `node_modules/`.
+
+## Product rules
+
+These come from the README and apply to any feature you build:
+
+- **Never invent experience.** Tailoring may select and reword what is in the user's profile, but must not add employers, titles, dates, skills, or results that are not there.
+- **The master profile is the source of truth.** Resumes derive from it, and external services such as LinkedIn follow it.
+- **Achievements are atomic bullet points** tagged with keywords, so each can be selected and reused independently.
+- **Each generated resume is saved** and linked to the job it was created for.
+- **PDFs must be parseable by ATS software.**
+
+## Conventions
+
+- Write UI text, code, and documentation in English.
+- Career data is personal: never commit real user data or log it. Keep secrets in `.env` or `.env*.local`, which are git-ignored.
+- Update this file when commands, structure, or stack decisions change.
