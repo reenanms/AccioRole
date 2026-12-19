@@ -46,3 +46,10 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# AI agents: skills are versioned in .agents/skills/; .claude/skills/ only
+# holds local links to them. Personal and local files are ignored too.
+.claude/skills/
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
