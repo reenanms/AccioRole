@@ -10,7 +10,8 @@
     "lint:fix": "eslint --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "node .husky/install.mjs"
+    "prepare": "node .husky/install.mjs",
+    "test": "next build && vitest run"
   },
   "dependencies": {
     "next": "16.2.12",
@@ -27,6 +28,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "prettier": "3.10.3",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   }
 }

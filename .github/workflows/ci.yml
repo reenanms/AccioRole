@@ -1,10 +1,13 @@
-name: Lint
+name: CI
 
 on:
   pull_request:
 
 permissions:
   contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
 
 # Cancel an older run when new commits are pushed to the same pull request.
 concurrency:
@@ -40,3 +43,26 @@ jobs:
       - name: Check formatting with Prettier
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run format:check
+
+  test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Builds the app, starts it, runs the Vitest tests, and stops the server.
+      - name: Build and run tests
+        run: npm test
