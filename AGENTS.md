@@ -32,7 +32,7 @@ Next.js 16 may differ from what you remember. Check the docs for the installed v
 | Production build | `npm run build`                       |
 | Serve the build  | `npm start`                           |
 
-ESLint uses `eslint-config-next` (Core Web Vitals and TypeScript rules) in `eslint.config.mjs`. Keep `eslint-config-next` on the same version as `next`. Prettier formats the code with its default options; `eslint-config-prettier` turns off ESLint rules that conflict with it. `.prettierignore` skips the third-party skills in `.agents/`. There is no test suite yet. Before finishing a code change, run `npm run format`, `npm run lint`, and `npm run build`, which also type checks.
+ESLint uses `eslint-config-next` (Core Web Vitals and TypeScript rules) in `eslint.config.mjs`. Keep `eslint-config-next` on the same version as `next`. Prettier formats the code with its default options; `eslint-config-prettier` turns off ESLint rules that conflict with it. `.prettierignore` skips the third-party skills in `.agents/`. A Husky pre-commit hook (`.husky/pre-commit`) runs lint-staged (`.lintstagedrc.json`) on staged files: `eslint --fix` and then `prettier --write` on JavaScript and TypeScript files, and `prettier --write` on the rest. The commit fails if ESLint reports an error or a warning, or if Prettier cannot parse a file. `npm install` sets up the hook through the `prepare` script (`.husky/install.mjs`), which skips it when `NODE_ENV=production` or `CI=true`. There is no test suite yet. Before finishing a code change, run `npm run format`, `npm run lint`, and `npm run build`, which also type checks.
 
 ## Layout
 
